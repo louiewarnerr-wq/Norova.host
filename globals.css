@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { height: 100%; }
+body {
+  background: #070816;
+  color: white;
+}
+
+a { text-decoration: none; }
+
+.blob {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  filter: blur(50px);
+  opacity: 0.55;
+  border-radius: 999px;
+  transform: translate3d(0,0,0);
+  animation: float 16s ease-in-out infinite;
+  background: radial-gradient(circle at 30% 30%, rgba(155, 92, 255, 0.95), rgba(76, 140, 255, 0.45));
+}
+
+.blob-1 { top: -180px; left: -180px; }
+.blob-2 { bottom: -220px; right: -220px; animation-duration: 20s; }
+.blob-3 { top: 20%; right: -240px; width: 420px; height: 420px; animation-duration: 22s; opacity: 0.4; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.05); }
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("/noise.png");
+  background-size: 280px 280px;
+  mix-blend-mode: overlay;
+}
